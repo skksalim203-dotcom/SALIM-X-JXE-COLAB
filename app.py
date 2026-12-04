@@ -1965,13 +1965,13 @@ async def run_account_worker(account_data: dict, auth_uid: str, region_override:
     coord_task = None
     writer = None
     try:
-        addrs = str(account_data.get("functional_addrs") or "202.81.106.94:39699").strip()
+        addrs = str(account_data.get("functional_addrs") or "202.81.106.94:39698").strip()
         if ":" in addrs:
             server_host, sport_s = addrs.split(":", 1)
             server_port = int(sport_s)
         else:
             server_host = addrs
-            server_port = 39699
+            server_port = 39698
 
         rip = await resolve_host_cloudflare(server_host)
         reader, writer = await asyncio.wait_for(asyncio.open_connection(rip, server_port, family=socket.AF_INET), timeout=8.0)
